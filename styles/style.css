@@ -1,23 +1,22 @@
-/* HEADER (Шапка) */
+/* =========================================
+   HEADER (Шапка)
+   ========================================= */
 .header {
     display: grid;
     grid-template-columns: 1fr min-content 1fr;
     align-items: center;
-    padding: 92px 50px 0;
-    height: 293px;
+    padding: 90px 50px 97px; 
 }
 
 .header__menu {
     align-self: start;
     margin-top: 41px;
-    margin-left: -15px; 
 }
 
 .header__links-list {
     display: flex;
     gap: 32px;
     list-style: circle;
-    padding-left: 15px;
 }
 
 .header__links-list-item_no-bullit {
@@ -41,16 +40,14 @@
     justify-self: center;
     align-self: start;
     width: 148px;
-    height: 105px;
 }
 
 .header__logo-image {
     width: 100%;
-    height: 100%;
-    object-fit: contain;
+    height: auto; 
 }
 
-/* Адрес (общий) */
+/* Адрес */
 .address {
     display: flex;
     flex-direction: column;
@@ -70,17 +67,23 @@
     align-self: start;
     margin-top: 3px;
     width: 240px;
-    text-align: left; /* По макету текст выровнен по левому краю */
+    text-align: left;
 }
 
-/* COVER (Обложка) */
+/* =========================================
+   COVER (Обложка)
+   ========================================= */
 .cover {
     position: relative;
     width: 100%;
-    height: 757px;
+    min-height: 757px; 
     background-image: url("../images/lotus-flower.jpg");
     background-size: cover;
     background-position: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; 
+    padding: 165px 50px 50px; 
 }
 
 .overlay {
@@ -91,16 +94,16 @@
 }
 
 .cover__title {
-    position: absolute;
+    position: relative; /* Вместо absolute */
+    z-index: 1;
     width: 1000px;
-    left: 50px;
-    top: 165px;
+    margin: 0;
     color: #fff;
     font-weight: 700;
     font-size: 100px;
     line-height: 115%;
     text-transform: uppercase;
-    z-index: 1;
+    letter-spacing: 0.3em;
 }
 
 .aligned-text {
@@ -109,39 +112,42 @@
 
 .aligned-text_left {
     text-align: left;
+    text-transform: uppercase;
+
 }
 
 .aligned-text_center {
     text-align: center;
-    margin-top: 20px; /* Выравниваем строки */
+    margin-top: 20px;   
+    padding-left: 30px;
+    text-transform: uppercase;
+
 }
 
 .aligned-text_right {
     text-align: right;
     margin-top: 20px;
-}
-
-.letter-spacing-extended {
-    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    position: relative;
+    left: 30px; 
 }
 
 .cover__description {
-    position: absolute;
-    left: 50px;
-    bottom: 50px;
+    position: relative; /* Вместо absolute */
+    z-index: 1;
     width: 1000px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    z-index: 1;
+    margin: 0;
 }
 
 .cover__description-text {
-    width: 637px; 
+    width: 637px;
     font-size: 22px;
     line-height: 28px;
     text-transform: uppercase;
-    word-spacing: 18px; /* Расстояние между словами */
+    word-spacing: 18px;
     color: #fff;
     margin: 0;
 }
@@ -162,12 +168,12 @@
    LOTS (Секция с карточками)
    ========================================= */
 .lots {
-    padding: 0 24px; /* По 24px по бокам */
-    margin-top: 180px; /* Отступ от обложки */
+    padding: 0 24px;
+    margin-top: 180px;
 }
 
 .lots__heading {
-    margin-left: 40px; /* Сдвиг заголовка (24 + 16 = 40px от края) */
+    margin-left: 40px;
     margin-bottom: 27px;
     font-size: 40px;
     line-height: 47px;
@@ -183,7 +189,7 @@
 
 .lots__card-list-item {
     width: 334px;
-    height: 596px;
+    min-height: 596px; 
 }
 
 .card-link {
@@ -245,20 +251,21 @@
     text-underline-offset: 4px;
 }
 
-/* ABOUT (Об аукционе) */
+/* =========================================
+   ABOUT (Об аукционе)
+   ========================================= */
 .about {
     padding: 0 24px;
-    margin-top: 120px; /* Отступ от лотов */
+    margin-top: 120px;
     display: grid;
-    grid-template-columns: 1fr 693px; /* Левая колонка занимает всё свободное место, правая 693px */
-    gap: 24px; /* Зазор между колонками */
+    grid-template-columns: 1fr 693px;
+    gap: 24px;
 }
 
-/* Левая колонка с логотипом */
 .about__column:first-child {
     display: flex;
-    justify-content: flex-end;  
-    padding-top: 35px; 
+    justify-content: flex-end;
+    padding-top: 35px;
 }
 
 .about__logo {
@@ -269,8 +276,7 @@
     height: 240px;
     border-radius: 50%;
     background: #000;
-    margin-right: 48px; 
-    margin-top: -3px; 
+    margin-right: 48px;
 }
 
 .about__logo-image {
@@ -280,14 +286,13 @@
     filter: brightness(0) invert(1);
 }
 
-/* Правая колонка с текстом */
 .about__column:last-child {
     padding-top: 130px;
 }
 
 .about__title {
-    margin-top: 3px;  
-    margin-bottom: 100px; 
+    margin-top: 5px;
+    margin-bottom: 100px;
     font-size: 40px;
     line-height: 47px;
     font-weight: 700;
@@ -307,14 +312,15 @@
     line-height: 24px;
 }
 
-/*FOOTER (Подвал)*/
+/* =========================================
+   FOOTER (Подвал)
+   ========================================= */
 .footer {
     display: grid;
     grid-template-columns: 1fr 1fr 1fr;
     align-items: start;
-    padding: 0 50px; /* Отступы 50px */
+    padding: 0 50px 80px; /* Убрали margin-top, оставили padding */
     margin-top: 100px;
-    padding-bottom: 80px; /* Нижний отступ */
 }
 
 .footer__address {
@@ -356,7 +362,7 @@
     align-items: center;
     justify-content: center;
     width: 48px;
-    height: 48px;
+    /* Убрали height: 48px */
     text-decoration: none;
 }
 
